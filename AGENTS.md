@@ -2,6 +2,10 @@
 
 Projeto de aprendizado em Next.js (App Router) e React, com JavaScript. Roda no GitHub Codespaces.
 
+## Dependências
+
+As versões das dependências estão em @package.json.
+
 ## Comandos
 
 - `npm install`: instala as dependências.
