@@ -1,12 +1,19 @@
+const FUNDO = '#0b0220';
+const INTERVALO = 350; // ms entre explosões
+
 // Inicia os fogos no canvas e devolve uma função que os encerra.
 export function iniciarFogos(canvas) {
-  const ctx = canvas.getContext('2d');
-  let particulas = [];
+  // alpha: false: o canvas é opaco, o navegador não precisa misturá-lo com o que está atrás.
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const particulas = [];
   let quadro;
+  let ultimaExplosao = 0;
 
   function redimensionar() {
     canvas.width = innerWidth;
     canvas.height = innerHeight;
+    ctx.fillStyle = FUNDO;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
   function explodir() {
@@ -27,33 +34,47 @@ export function iniciarFogos(canvas) {
     }
   }
 
-  function animar() {
+  function animar(agora) {
+    // As explosões nascem aqui, e não num setInterval: com a aba em segundo
+    // plano o requestAnimationFrame pausa e as partículas não se acumulam.
+    if (agora - ultimaExplosao >= INTERVALO) {
+      explodir();
+      ultimaExplosao = agora;
+    }
+
     // Fundo semitransparente: deixa o rastro das partículas
     ctx.fillStyle = 'rgba(11, 2, 32, 0.2)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Atualiza, desenha e remove as partículas mortas numa só passada, sem criar um array novo por quadro.
+    let vivas = 0;
     for (const p of particulas) {
       p.x += p.vx;
       p.y += p.vy;
       p.vx *= 0.98;
       p.vy = p.vy * 0.98 + 0.06; // gravidade
       p.vida -= 0.014;
-      ctx.fillStyle = `hsla(${p.matiz}, 100%, 60%, ${Math.max(p.vida, 0)})`;
+      if (p.vida <= 0) continue;
+      ctx.fillStyle = `hsla(${p.matiz}, 100%, 60%, ${p.vida})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
       ctx.fill();
+      particulas[vivas++] = p;
     }
-    particulas = particulas.filter((p) => p.vida > 0);
+    particulas.length = vivas;
+
     quadro = requestAnimationFrame(animar);
   }
 
   redimensionar();
   addEventListener('resize', redimensionar);
   for (let i = 0; i < 4; i++) explodir();
-  const timer = setInterval(explodir, 350);
-  animar();
+  quadro = requestAnimationFrame((agora) => {
+    ultimaExplosao = agora;
+    animar(agora);
+  });
 
   return () => {
-    clearInterval(timer);
     cancelAnimationFrame(quadro);
     removeEventListener('resize', redimensionar);
   };

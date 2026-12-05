@@ -23,6 +23,7 @@ export default function Festa({ aoFechar }) {
     <div id="festa" role="dialog" aria-modal="true" aria-labelledby="titulo">
       <canvas ref={ceu} />
       <div className="banner">
+        <div className="arcoiris" aria-hidden="true" />
         <div className="icones" aria-hidden="true">
           <span>🌽</span> <span>🚜</span> <span>🏆</span> <span>🌾</span> <span>🎉</span>
         </div>
