@@ -1,10 +1,10 @@
-const FUNDO = '#0b0220';
+const FUNDO = "#0b0220";
 const INTERVALO = 350; // ms entre explosões
 
 // Inicia os fogos no canvas e devolve uma função que os encerra.
 export function iniciarFogos(canvas) {
   // alpha: false: o canvas é opaco, o navegador não precisa misturá-lo com o que está atrás.
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext("2d", { alpha: false });
   const particulas = [];
   let quadro;
   let ultimaExplosao = 0;
@@ -43,7 +43,7 @@ export function iniciarFogos(canvas) {
     }
 
     // Fundo semitransparente: deixa o rastro das partículas
-    ctx.fillStyle = 'rgba(11, 2, 32, 0.2)';
+    ctx.fillStyle = "rgba(11, 2, 32, 0.2)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Atualiza, desenha e remove as partículas mortas numa só passada, sem criar um array novo por quadro.
@@ -67,7 +67,7 @@ export function iniciarFogos(canvas) {
   }
 
   redimensionar();
-  addEventListener('resize', redimensionar);
+  addEventListener("resize", redimensionar);
   for (let i = 0; i < 4; i++) explodir();
   quadro = requestAnimationFrame((agora) => {
     ultimaExplosao = agora;
@@ -76,6 +76,6 @@ export function iniciarFogos(canvas) {
 
   return () => {
     cancelAnimationFrame(quadro);
-    removeEventListener('resize', redimensionar);
+    removeEventListener("resize", redimensionar);
   };
 }

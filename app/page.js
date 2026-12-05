@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import Festa from './Festa';
+import { useRef, useState } from "react";
+import Festa from "./Festa";
 
 export default function Pagina() {
   const [aberta, setAberta] = useState(false);

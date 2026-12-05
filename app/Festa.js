@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { iniciarFogos } from './fogos';
+import { useEffect, useRef } from "react";
+import { iniciarFogos } from "./fogos";
 
 export default function Festa({ aoFechar }) {
   const ceu = useRef(null);
@@ -7,16 +7,16 @@ export default function Festa({ aoFechar }) {
 
   useEffect(() => {
     botaoFechar.current.focus();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     return iniciarFogos(ceu.current);
   }, []);
 
   useEffect(() => {
     const aoTeclar = (e) => {
-      if (e.key === 'Escape') aoFechar();
+      if (e.key === "Escape") aoFechar();
     };
-    addEventListener('keydown', aoTeclar);
-    return () => removeEventListener('keydown', aoTeclar);
+    addEventListener("keydown", aoTeclar);
+    return () => removeEventListener("keydown", aoTeclar);
   }, [aoFechar]);
 
   return (
@@ -25,7 +25,8 @@ export default function Festa({ aoFechar }) {
       <div className="banner">
         <div className="arcoiris" aria-hidden="true" />
         <div className="icones" aria-hidden="true">
-          <span>🌽</span> <span>🚜</span> <span>🏆</span> <span>🌾</span> <span>🎉</span>
+          <span>🌽</span> <span>🚜</span> <span>🏆</span> <span>🌾</span>{" "}
+          <span>🎉</span>
         </div>
         <h1 id="titulo">PARABÉNS!</h1>
         <p>

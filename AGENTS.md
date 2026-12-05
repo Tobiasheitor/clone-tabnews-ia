@@ -12,6 +12,7 @@ As versões das dependências estão em @package.json.
 - `npm run dev`: servidor de desenvolvimento.
 - `npm run build`: gera o site estático em `out/`.
 - `npm run lint`: verifica o código com o ESLint.
+- `npm run format`: formata os arquivos com o Prettier. `npm run format:check` só verifica.
 - `npm start`: serve a pasta `out/` na porta 8080 com Python. Exige `npm run build` antes.
 
 ## Arquitetura
