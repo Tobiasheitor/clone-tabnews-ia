@@ -5,11 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory out"
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory out",
+    "lint": "eslint ."
   },
   "dependencies": {
     "next": "16.2.12",
     "react": "19.3.1",
     "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.2.12"
   }
 }
