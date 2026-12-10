@@ -7,7 +7,10 @@ describe("site", () => {
     const resposta = await fetch(`${endereco}/`);
 
     expect(resposta.status).toBe(200);
-    expect(await resposta.text()).toContain("Página em construção");
+    // Confere o <h1>: o <title> também tem esse texto.
+    expect(await resposta.text()).toMatch(
+      /<h1[^>]*>Página em construção<\/h1>/,
+    );
   });
 
   test("um endereço que não existe retorna 404", async () => {
