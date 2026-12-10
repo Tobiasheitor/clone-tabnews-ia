@@ -1,23 +1,17 @@
-'use client';
-
-import { useRef, useState } from 'react';
-import Festa from './Festa';
+import Confete from './Confete';
+import TotalDeConteudos from './TotalDeConteudos';
 
 export default function Pagina() {
-  const [aberta, setAberta] = useState(false);
-  const botao = useRef(null);
-
-  function fechar() {
-    setAberta(false);
-    botao.current.focus();
-  }
-
   return (
-    <>
-      <button id="abrir" ref={botao} onClick={() => setAberta(true)}>
-        Clique aqui
-      </button>
-      {aberta && <Festa aoFechar={fechar} />}
-    </>
+    <main>
+      <Confete />
+      <h1>Página em construção</h1>
+      <p>
+        Estamos nesse exato momento construindo o TabNews, um lugar na internet pra quem trabalha
+        com tecnologia e precisa consumir conteúdos de valor concreto
+      </p>
+      <TotalDeConteudos />
+      <a href="https://www.tabnews.com.br/">Acesse o site oficial do TabNews</a>
+    </main>
   );
 }
