@@ -13,7 +13,8 @@ As versões das dependências estão em @package.json.
 - `npm run build`: gera o site estático em `out/`.
 - `npm run lint`: verifica o código com o ESLint.
 - `npm run format`: formata os arquivos com o Prettier. `npm run format:check` só verifica.
-- `npm start`: serve a pasta `out/` e a rota `/api/total` na porta 8080, com `server.py`. Exige `npm run build` antes.
+- `npm test`: faz o build e roda os testes do Vitest (`tests/`), que sobem o `server.py` numa porta livre e fazem requisições ao site.
+- `npm start`: serve a pasta `out/` e a rota `/api/total` na porta 8080 (ou na da variável `PORT`), com `server.py`. Exige `npm run build` antes.
 
 ## Hook de pre-commit
 
