@@ -11,7 +11,14 @@ As versões das dependências estão em @package.json.
 - `npm install`: instala as dependências.
 - `npm run dev`: servidor de desenvolvimento. Usa a rota `/api/total` do `npm start`, que precisa estar ligado.
 - `npm run build`: gera o site estático em `out/`.
+- `npm run lint`: verifica o código com o ESLint.
+- `npm run format`: formata os arquivos com o Prettier. `npm run format:check` só verifica.
 - `npm start`: serve a pasta `out/` e a rota `/api/total` na porta 8080, com `server.py`. Exige `npm run build` antes.
+
+## Hook de pre-commit
+
+- O Husky roda o lint-staged a cada commit (`.husky/pre-commit`). O `npm install` ativa o hook pelo script `prepare`.
+- O lint-staged (`.lintstagedrc.js`) roda só nos arquivos em stage: `eslint --fix` e depois `prettier --write` nos arquivos de código, e `prettier --write` nos demais. As correções entram no commit. Se o ESLint encontrar um erro que não corrige sozinho, o commit é cancelado.
 
 ## Arquitetura
 

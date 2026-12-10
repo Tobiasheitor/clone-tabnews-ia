@@ -1,6 +1,6 @@
-import './globals.css';
+import "./globals.css";
 
-export const metadata = { title: 'Página em construção' };
+export const metadata = { title: "Página em construção" };
 
 export default function RootLayout({ children }) {
   return (

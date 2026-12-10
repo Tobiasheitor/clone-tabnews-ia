@@ -1,0 +1,10 @@
+# Saídas de build
+.next/
+out/
+build/
+
+# Arquivos gerados ou de terceiros
+package-lock.json
+skills-lock.json
+.agents/
+.claude/
