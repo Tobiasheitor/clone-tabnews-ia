@@ -5,7 +5,7 @@ export default function Pagina() {
   return (
     <main>
       <Confete />
-      <h1>Página em construção</h1>
+      <h1>Página em manutenção</h1>
       <p>
         Estamos nesse exato momento construindo o TabNews, um lugar na internet
         pra quem trabalha com tecnologia e precisa consumir conteúdos de valor
