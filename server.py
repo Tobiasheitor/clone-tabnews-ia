@@ -5,6 +5,7 @@ não o libera via CORS (Access-Control-Expose-Headers).
 """
 
 import json
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -39,4 +40,8 @@ class Servidor(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1", 8080), partial(Servidor, directory=PASTA)).serve_forever()
+    # PORT=0 escolhe uma porta livre (usado nos testes).
+    porta = int(os.environ.get("PORT", "8080"))
+    servidor = ThreadingHTTPServer(("127.0.0.1", porta), partial(Servidor, directory=PASTA))
+    print(f"Servindo em http://127.0.0.1:{servidor.server_port}", flush=True)
+    servidor.serve_forever()
