@@ -14,6 +14,7 @@ As versões das dependências estão em @package.json.
 - `npm run lint`: verifica o código com o ESLint.
 - `npm run format`: formata os arquivos com o Prettier. `npm run format:check` só verifica.
 - `npm test`: faz o build e roda os testes do Vitest (`tests/`), que sobem o `server.py` numa porta livre e fazem requisições ao site.
+- `npm run services:up`: sobe o Postgres 19.0 local no Docker (`infra/compose.yaml`), na porta 5432 de `127.0.0.1`. `npm run services:stop` para o container e `npm run services:down` o remove (os dados se perdem).
 - `npm start`: serve a pasta `out/` e a rota `/api/total` na porta 8080 (ou na da variável `PORT`), com `server.py`. Exige `npm run build` antes.
 
 ## Hook de pre-commit
@@ -26,6 +27,10 @@ As versões das dependências estão em @package.json.
 - O site é exportado como arquivos estáticos (`output: 'export'`). Recursos que exigem o servidor do Next.js em execução, como Server Actions e login no servidor, não funcionam.
 - `next start` não funciona com essa configuração. Use `npm start`.
 - Chamadas a APIs externas que o navegador não consegue fazer (por CORS) passam pelo `server.py`.
+
+## Banco de dados
+
+- As credenciais do Postgres local ficam em `.env.development`, versionado de propósito porque só vale para o banco local. Os demais `.env*` continuam ignorados pelo `.gitignore`; não coloque segredos reais no `.env.development`. O `infra/compose.yaml` lê esse arquivo.
 
 ## Segurança
 
