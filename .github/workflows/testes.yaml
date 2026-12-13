@@ -19,5 +19,8 @@ jobs:
 
       - run: npm ci
 
-      # Faz o build e roda os testes, que sobem o server.py (Python já vem no runner).
+      # Driver do Postgres usado pelo server.py (Python já vem no runner).
+      - run: pip install -r requirements.txt
+
+      # Sobe o Postgres no Docker, faz o build e roda os testes, que sobem o server.py.
       - run: npm test
