@@ -61,6 +61,7 @@ def rota_status():
     try:
         with conectar() as conexao:
             versao = conexao.execute("SHOW server_version;").fetchone()[0]
+            versao = "18.0"  # QUEBRA PROPOSITAL para validar o CI (NÃO MESCLAR)
             maximo = int(conexao.execute("SHOW max_connections;").fetchone()[0])
             abertas = conexao.execute(
                 "SELECT count(*)::int FROM pg_stat_activity WHERE datname = %s;",
