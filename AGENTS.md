@@ -12,7 +12,7 @@ As versões das dependências estão em @package.json.
 - `pip install -r requirements.txt`: instala as dependências do Python usadas pelo `server.py` (o driver `psycopg` do Postgres).
 - `npm run dev`: servidor de desenvolvimento. Usa a rota `/api/total` do `npm start`, que precisa estar ligado.
 - `npm run build`: gera o site estático em `out/`.
-- `npm run lint`: verifica o código com o ESLint.
+- `npm run lint`: verifica o código com o ESLint. Nos testes (`tests/**/*.test.js`), aplica também as regras recomendadas do `@vitest/eslint-plugin`.
 - `npm run format`: formata os arquivos com o Prettier. `npm run format:check` só verifica.
 - `npm test`: sobe o Postgres, espera ele aceitar conexões, faz o build e roda os testes do Vitest (`tests/`), que sobem o `server.py` numa porta livre e fazem requisições ao site.
 - `npm run services:up`: sobe o Postgres 19.0 local no Docker (`infra/compose.yaml`), na porta 5432 de `127.0.0.1`. `npm run services:wait` espera o banco aceitar conexões. `npm run services:stop` para o container e `npm run services:down` o remove (os dados se perdem).
