@@ -8,14 +8,15 @@ As versões das dependências estão em @package.json.
 
 ## Comandos
 
-- `npm install`: instala as dependências.
+- `npm install`: instala as dependências do Node.
+- `pip install -r requirements.txt`: instala as dependências do Python usadas pelo `server.py` (o driver `psycopg` do Postgres).
 - `npm run dev`: servidor de desenvolvimento. Usa a rota `/api/total` do `npm start`, que precisa estar ligado.
 - `npm run build`: gera o site estático em `out/`.
 - `npm run lint`: verifica o código com o ESLint.
 - `npm run format`: formata os arquivos com o Prettier. `npm run format:check` só verifica.
-- `npm test`: faz o build e roda os testes do Vitest (`tests/`), que sobem o `server.py` numa porta livre e fazem requisições ao site.
-- `npm run services:up`: sobe o Postgres 19.0 local no Docker (`infra/compose.yaml`), na porta 5432 de `127.0.0.1`. `npm run services:stop` para o container e `npm run services:down` o remove (os dados se perdem).
-- `npm start`: serve a pasta `out/` e a rota `/api/total` na porta 8080 (ou na da variável `PORT`), com `server.py`. Exige `npm run build` antes.
+- `npm test`: sobe o Postgres, espera ele aceitar conexões, faz o build e roda os testes do Vitest (`tests/`), que sobem o `server.py` numa porta livre e fazem requisições ao site.
+- `npm run services:up`: sobe o Postgres 19.0 local no Docker (`infra/compose.yaml`), na porta 5432 de `127.0.0.1`. `npm run services:wait` espera o banco aceitar conexões. `npm run services:stop` para o container e `npm run services:down` o remove (os dados se perdem).
+- `npm start`: serve a pasta `out/` e as rotas de API na porta 8080 (ou na da variável `PORT`), com `server.py`. Exige `npm run build` antes.
 
 ## Hook de pre-commit
 
@@ -26,7 +27,12 @@ As versões das dependências estão em @package.json.
 
 - O site é exportado como arquivos estáticos (`output: 'export'`). Recursos que exigem o servidor do Next.js em execução, como Server Actions e login no servidor, não funcionam.
 - `next start` não funciona com essa configuração. Use `npm start`.
-- Chamadas a APIs externas que o navegador não consegue fazer (por CORS) passam pelo `server.py`.
+- As rotas de API ficam no `server.py`, no dicionário `ROTAS`: `/api/total` (total de conteúdos do TabNews, que o navegador não consegue ler por CORS) e `/api/v1/status` (hora atual e versão, máximo de conexões e conexões abertas do Postgres).
+- O `server.py` lê o `.env.development`. Variáveis de ambiente já definidas têm prioridade sobre o arquivo.
+
+## Testes
+
+- Toda rota precisa de um teste e2e que acessa o servidor e o banco de verdade, sem mocks: o teste faz requisições HTTP ao `server.py` rodando e confere a resposta. Os testes de API ficam em `tests/api/`, seguindo o caminho da rota (por exemplo, `tests/api/v1/status.test.js`).
 
 ## Banco de dados
 
